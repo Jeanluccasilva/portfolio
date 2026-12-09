@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jean Lucca Machado da Silva — Portfólio de TI</title>
+  <meta name="description" content="Portfólio de Jean Lucca Machado da Silva, Sorocaba-SP. Estágio em TI e suporte N1: Help Desk, Dashboard de indicadores e Inventário de TI em HTML, CSS e JavaScript.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="container">
+      <h1>Jean Lucca Machado da Silva</h1>
+      <p class="subtitulo">Estágio em TI · Suporte N1 · Sorocaba — SP</p>
+      <nav>
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="sobre">
+      <h2>Sobre</h2>
+      <p>
+        Sou estudante de TI em Sorocaba e estou buscando uma oportunidade de
+        estágio em suporte técnico. Gosto de resolver problemas de quem usa o
+        computador todos os dias — do chamado que chega ao equipamento que
+        precisa ser encontrado — e de deixar tudo registrado e organizado.
+      </p>
+      <p>
+        Este portfólio foi feito em HTML, CSS e JavaScript puro, sem
+        frameworks, e os três projetos abaixo nasceram de vagas reais de TI
+        em Sorocaba.
+      </p>
+      <!-- TODO: ajustar o texto acima com sua formação atual e o que você já faz no trabalho. -->
+    </section>
+
+    <section id="projetos">
+      <h2>Projetos</h2>
+
+      <article class="card">
+        <h3>1. Help Desk — sistema de chamados</h3>
+        <p>
+          Abrir chamado, acompanhar o status (aberto, em atendimento ou
+          resolvido), buscar, filtrar e ver quantos chamados estão abertos.
+          Demonstração funcional logo abaixo — os chamados ficam salvos no
+          navegador.
+        </p>
+        <p class="tags">HTML · CSS · JavaScript · Suporte N1</p>
+
+        <form id="form-chamado">
+          <label>
+            Título do chamado
+            <input type="text" id="titulo" placeholder="Ex.: Impressora do setor não imprime" required>
+          </label>
+          <label>
+            Solicitante
+            <input type="text" id="solicitante" placeholder="Ex.: Ana — Financeiro" required>
+          </label>
+          <label>
+            Prioridade
+            <select id="prioridade">
+              <option value="Baixa">Baixa</option>
+              <option value="Média" selected>Média</option>
+              <option value="Alta">Alta</option>
+            </select>
+          </label>
+          <button type="submit">Abrir chamado</button>
+        </form>
+
+        <div class="filtros">
+          <input type="search" id="busca" placeholder="Buscar chamado ou solicitante...">
+          <select id="filtro-status" aria-label="Filtrar por status">
+            <option value="todos">Todos os status</option>
+            <option value="Aberto">Aberto</option>
+            <option value="Em atendimento">Em atendimento</option>
+            <option value="Resolvido">Resolvido</option>
+          </select>
+          <p id="contador-sla">Nenhum chamado aberto.</p>
+        </div>
+
+        <ul id="lista-chamados"></ul>
+      </article>
+
+      <article class="card">
+        <h3>2. Dashboard de indicadores de TI</h3>
+        <p>
+          Gráficos de chamados por dia, tempo médio de resolução e chamados
+          por categoria, com dados em JSON e filtros por período.
+        </p>
+        <p class="tags">HTML · CSS · JavaScript · Dados e BI</p>
+        <p><a href="dashboard.html">Abrir o Dashboard →</a></p>
+      </article>
+
+      <article class="card">
+        <h3>3. Inventário de TI</h3>
+        <p>
+          Cadastro de equipamentos e acessos, com tipo, usuário e status,
+          busca e controle de quem está com cada item.
+        </p>
+        <p class="tags">HTML · CSS · JavaScript · Organização</p>
+        <p><a href="inventario.html">Abrir o Inventário →</a></p>
+      </article>
+    </section>
+
+    <section id="habilidades">
+      <h2>Habilidades</h2>
+      <ul class="habilidades">
+        <li>Suporte técnico N1</li>
+        <li>Atendimento ao usuário</li>
+        <li>Gestão de chamados</li>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>Inventário de TI</li>
+        <li>Organização e registro</li>
+      </ul>
+      <!-- TODO: trocar ou acrescentar habilidades conforme as vagas que você for mirar. -->
+    </section>
+
+    <section id="contato">
+      <h2>Contato</h2>
+      <p>
+        E-mail: <a href="mailto:jeanluccamsilva393@gmail.com">jeanluccamsilva393@gmail.com</a><br>
+        <!-- TODO: colocar seu LinkedIn e GitHub quando publicar. -->
+        LinkedIn: a adicionar · GitHub: a adicionar
+      </p>
+      <p>Sorocaba — SP</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Jean Lucca Machado da Silva — Portfólio · feito em HTML, CSS e JavaScript · publicação prevista para 10/12/2026.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

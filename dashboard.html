@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard de indicadores de TI — Portfólio de Jean Lucca</title>
+  <meta name="description" content="Dashboard de indicadores de TI: chamados por dia, tempo médio de resolução e chamados por categoria, com dados em JSON e filtro por período.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 16px 0; }
+    .kpi { background: #fbfcfd; border: 1px solid #d7e0e8; border-radius: 8px; padding: 12px 14px; }
+    .kpi strong { display: block; font-size: 1.6rem; color: #12263a; line-height: 1.2; }
+    .kpi span { color: #5a6b7a; font-size: 0.9rem; }
+    .periodo { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+    .periodo button { background: #fff; color: #12263a; border: 1px solid #b9c6d2; }
+    .periodo button.ativo { background: #1668b4; color: #fff; border-color: #1668b4; }
+    .barras { display: flex; align-items: flex-end; gap: 6px; height: 140px; padding-top: 8px; }
+    .barra { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; min-width: 0; }
+    .barra i { display: block; width: 100%; max-width: 34px; background: #1668b4; border-radius: 4px 4px 0 0; }
+    .barra b { font-size: 0.8rem; }
+    .barra small { color: #5a6b7a; font-size: 0.75rem; white-space: nowrap; }
+    .cat { display: grid; grid-template-columns: 110px 1fr 44px; align-items: center; gap: 10px; margin: 8px 0; font-size: 0.95rem; }
+    .cat .trilho { height: 14px; background: #e8eef3; border-radius: 999px; overflow: hidden; }
+    .cat .trilho i { display: block; height: 100%; background: #1668b4; }
+    .cat b { text-align: right; }
+    .aviso { color: #5a6b7a; font-size: 0.9rem; }
+    @media (min-width: 640px) { .kpis { grid-template-columns: repeat(4, 1fr); } }
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <div class="container">
+      <h1>Dashboard de indicadores de TI</h1>
+      <p class="subtitulo">Projeto 2 do portfólio · Jean Lucca Machado da Silva · Sorocaba — SP</p>
+      <nav>
+        <a href="index.html">← Voltar ao portfólio</a>
+        <a href="index.html#projetos">Projetos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>Indicadores</h2>
+      <p>
+        Chamados por dia, tempo médio de resolução e chamados por categoria,
+        com filtro por período. Os dados abaixo são de exemplo, em JSON no
+        próprio arquivo, para demonstrar o dashboard — é só trocar o array
+        <code>DADOS</code> pelos números reais.
+      </p>
+
+      <div class="periodo" role="group" aria-label="Filtrar por período">
+        <button type="button" data-periodo="7">Últimos 7 dias</button>
+        <button type="button" data-periodo="14">Últimos 14 dias</button>
+        <button type="button" data-periodo="30" class="ativo">Últimos 30 dias</button>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><strong id="kpi-total">—</strong><span>chamados no período</span></div>
+        <div class="kpi"><strong id="kpi-resolvidos">—</strong><span>resolvidos</span></div>
+        <div class="kpi"><strong id="kpi-tempo">—</strong><span>tempo médio de resolução</span></div>
+        <div class="kpi"><strong id="kpi-abertos">—</strong><span>abertos agora</span></div>
+      </div>
+
+      <article class="card">
+        <h3>Chamados por dia</h3>
+        <div class="barras" id="grafico-dias"></div>
+        <p class="aviso">Cada barra é um dia; o número acima dela é a quantidade de chamados abertos naquele dia.</p>
+      </article>
+
+      <article class="card">
+        <h3>Chamados por categoria</h3>
+        <div id="grafico-categorias"></div>
+      </article>
+
+      <article class="card">
+        <h3>Tempo médio de resolução por categoria</h3>
+        <div id="tabela-tempo"></div>
+        <p class="aviso">Tempo médio em horas, no período selecionado.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Jean Lucca Machado da Silva — Portfólio · feito em HTML, CSS e JavaScript · publicação prevista para 10/12/2026.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Dados de exemplo (30 dias). Trocar pelos números reais quando for usar.
+    // dia: data, total: chamados abertos no dia, resolvidos: resolvidos no dia,
+    // tempo: tempo médio de resolução do dia (horas), cats: chamados por categoria.
+    const DADOS = [
+      { dia: "08/11", total: 4, resolvidos: 4, tempo: 3.5, cats: { Impressora: 1, Rede: 1, Software: 1, Hardware: 0, Acesso: 1 } },
+      { dia: "09/11", total: 6, resolvidos: 5, tempo: 4.1, cats: { Impressora: 2, Rede: 1, Software: 2, Hardware: 1, Acesso: 0 } },
+      { dia: "10/11", total: 3, resolvidos: 3, tempo: 2.8, cats: { Impressora: 0, Rede: 1, Software: 1, Hardware: 0, Acesso: 1 } },
+      { dia: "11/11", total: 7, resolvidos: 6, tempo: 5.0, cats: { Impressora: 2, Rede: 2, Software: 1, Hardware: 1, Acesso: 1 } },
+      { dia: "12/11", total: 5, resolvidos: 5, tempo: 3.9, cats: { Impressora: 1, Rede: 1, Software: 2, Hardware: 0, Acesso: 1 } },
+      { dia: "13/11", total: 8, resolvidos: 7, tempo: 5.4, cats: { Impressora: 3, Rede: 1, Software: 2, Hardware: 1, Acesso: 1 } },
+      { dia: "14/11", total: 2, resolvidos: 2, tempo: 2.2, cats: { Impressora: 0, Rede: 0, Software: 1, Hardware: 1, Acesso: 0 } },
+      { dia: "15/11", total: 3, resolvidos: 3, tempo: 3.0, cats: { Impressora: 1, Rede: 0, Software: 1, Hardware: 0, Acesso: 1 } },
+      { dia: "16/11", total: 6, resolvidos: 5, tempo: 4.4, cats: { Impressora: 2, Rede: 2, Software: 1, Hardware: 1, Acesso: 0 } },
+      { dia: "17/11", total: 5, resolvidos: 4, tempo: 4.8, cats: { Impressora: 1, Rede: 1, Software: 1, Hardware: 1, Acesso: 1 } },
+      { dia: "18/11", total: 7, resolvidos: 7, tempo: 4.0, cats: { Impressora: 2, Rede: 1, Software: 2, Hardware: 1, Acesso: 1 } },
+      { dia: "19/11", total: 4, resolvidos: 3, tempo: 5.2, cats: { Impressora: 1, Rede: 2, Software: 0, Hardware: 1, Acesso: 0 } },
+      { dia: "20/11", total: 6, resolvidos: 6, tempo: 3.7, cats: { Impressora: 2, Rede: 0, Software: 2, Hardware: 1, Acesso: 1 } },
+      { dia: "21/11", total: 2, resolvidos: 2, tempo: 2.5, cats: { Impressora: 0, Rede: 1, Software: 0, Hardware: 0, Acesso: 1 } },
+      { dia: "22/11", total: 3, resolvidos: 2, tempo: 3.3, cats: { Impressora: 1, Rede: 0, Software: 1, Hardware: 1, Acesso: 0 } },
+      { dia: "23/11", total: 8, resolvidos: 7, tempo: 5.1, cats: { Impressora: 3, Rede: 2, Software: 1, Hardware: 1, Acesso: 1 } },
+      { dia: "24/11", total: 5, resolvidos: 5, tempo: 3.8, cats: { Impressora: 1, Rede: 1, Software: 2, Hardware: 0, Acesso: 1 } },
+      { dia: "25/11", total: 6, resolvidos: 5, tempo: 4.6, cats: { Impressora: 2, Rede: 1, Software: 1, Hardware: 2, Acesso: 0 } },
+      { dia: "26/11", total: 4, resolvidos: 4, tempo: 3.2, cats: { Impressora: 0, Rede: 2, Software: 1, Hardware: 0, Acesso: 1 } },
+      { dia: "27/11", total: 7, resolvidos: 6, tempo: 4.9, cats: { Impressora: 2, Rede: 1, Software: 2, Hardware: 1, Acesso: 1 } },
+      { dia: "28/11", total: 3, resolvidos: 3, tempo: 2.9, cats: { Impressora: 1, Rede: 0, Software: 1, Hardware: 0, Acesso: 1 } },
+      { dia: "29/11", total: 2, resolvidos: 2, tempo: 2.4, cats: { Impressora: 0, Rede: 1, Software: 0, Hardware: 1, Acesso: 0 } },
+      { dia: "30/11", total: 6, resolvidos: 5, tempo: 4.3, cats: { Impressora: 2, Rede: 2, Software: 1, Hardware: 0, Acesso: 1 } },
+      { dia: "01/12", total: 5, resolvidos: 5, tempo: 3.6, cats: { Impressora: 1, Rede: 1, Software: 1, Hardware: 1, Acesso: 1 } },
+      { dia: "02/12", total: 7, resolvidos: 6, tempo: 4.7, cats: { Impressora: 2, Rede: 1, Software: 2, Hardware: 1, Acesso: 1 } },
+      { dia: "03/12", total: 4, resolvidos: 4, tempo: 3.1, cats: { Impressora: 1, Rede: 0, Software: 2, Hardware: 0, Acesso: 1 } },
+      { dia: "04/12", total: 6, resolvidos: 6, tempo: 4.0, cats: { Impressora: 2, Rede: 2, Software: 1, Hardware: 1, Acesso: 0 } },
+      { dia: "05/12", total: 3, resolvidos: 3, tempo: 2.7, cats: { Impressora: 0, Rede: 1, Software: 1, Hardware: 0, Acesso: 1 } },
+      { dia: "06/12", total: 5, resolvidos: 4, tempo: 4.2, cats: { Impressora: 1, Rede: 1, Software: 1, Hardware: 1, Acesso: 1 } },
+      { dia: "07/12", total: 4, resolvidos: 3, tempo: 3.9, cats: { Impressora: 1, Rede: 1, Software: 1, Hardware: 0, Acesso: 1 } }
+    ];
+
+    const CATEGORIAS = ["Impressora", "Rede", "Software", "Hardware", "Acesso"];
+    const TEMPO_POR_CATEGORIA = { Impressora: 3.2, Rede: 5.1, Software: 4.4, Hardware: 6.0, Acesso: 2.6 };
+    let periodoAtual = 30;
+
+    function renderizar() {
+      const recorte = DADOS.slice(-periodoAtual);
+      const total = recorte.reduce((s, d) => s + d.total, 0);
+      const resolvidos = recorte.reduce((s, d) => s + d.resolvidos, 0);
+      const tempoMedio = recorte.reduce((s, d) => s + d.tempo * d.total, 0) / total;
+
+      document.getElementById("kpi-total").textContent = total;
+      document.getElementById("kpi-resolvidos").textContent =
+        resolvidos + " (" + Math.round((resolvidos / total) * 100) + "%)";
+      document.getElementById("kpi-tempo").textContent = tempoMedio.toFixed(1) + " h";
+      document.getElementById("kpi-abertos").textContent = total - resolvidos;
+
+      const max = Math.max(...recorte.map((d) => d.total));
+      document.getElementById("grafico-dias").innerHTML = recorte.map((d) =>
+        '<div class="barra"><b>' + d.total + '</b><i style="height:' +
+        Math.round((d.total / max) * 100) + '%"></i><small>' + d.dia + '</small></div>'
+      ).join("");
+
+      const porCategoria = {};
+      CATEGORIAS.forEach((c) => {
+        porCategoria[c] = recorte.reduce((s, d) => s + (d.cats[c] || 0), 0);
+      });
+      const maxCat = Math.max(...Object.values(porCategoria));
+      document.getElementById("grafico-categorias").innerHTML = CATEGORIAS.map((c) =>
+        '<div class="cat"><span>' + c + '</span><div class="trilho"><i style="width:' +
+        Math.round((porCategoria[c] / maxCat) * 100) + '%"></i></div><b>' + porCategoria[c] + '</b></div>'
+      ).join("");
+
+      document.getElementById("tabela-tempo").innerHTML = CATEGORIAS.map((c) =>
+        '<div class="cat"><span>' + c + '</span><div class="trilho"><i style="width:' +
+        Math.round((TEMPO_POR_CATEGORIA[c] / 6) * 100) + '%"></i></div><b>' +
+        TEMPO_POR_CATEGORIA[c].toFixed(1) + ' h</b></div>'
+      ).join("");
+    }
+
+    document.querySelectorAll(".periodo button").forEach((botao) => {
+      botao.addEventListener("click", () => {
+        document.querySelectorAll(".periodo button").forEach((b) => b.classList.remove("ativo"));
+        botao.classList.add("ativo");
+        periodoAtual = Number(botao.dataset.periodo);
+        renderizar();
+      });
+    });
+
+    renderizar();
+  </script>
+</body>
+</html>

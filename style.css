@@ -1,0 +1,81 @@
+/* Portfólio — Jean Lucca Machado da Silva
+   Simples, legível e responsivo. Cores: azul escuro + destaque azul. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.6;
+  color: #1c2733;
+  background: #f4f6f8;
+}
+
+.container { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+
+.topo { background: #12263a; color: #fff; padding: 32px 0 20px; }
+.topo h1 { margin: 0 0 4px; font-size: 1.7rem; }
+.subtitulo { margin: 0 0 16px; color: #b9c9d8; }
+.topo nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.topo nav a { color: #7fb3e8; text-decoration: none; font-weight: 600; }
+.topo nav a:hover { text-decoration: underline; }
+
+main section { padding: 24px 0 8px; }
+h2 { color: #12263a; border-bottom: 2px solid #d7e0e8; padding-bottom: 6px; }
+h3 { margin-top: 0; color: #12263a; }
+
+.card {
+  background: #fff;
+  border: 1px solid #d7e0e8;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 16px 0;
+}
+
+.tags { color: #5a6b7a; font-size: 0.9rem; }
+
+form { display: grid; gap: 12px; margin: 16px 0; }
+label { display: grid; gap: 4px; font-weight: 600; font-size: 0.95rem; }
+input, select, button {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid #b9c6d2;
+  border-radius: 8px;
+}
+button {
+  background: #1668b4;
+  color: #fff;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover { background: #0f538f; }
+
+.filtros { display: grid; gap: 10px; margin: 8px 0 4px; }
+#contador-sla { margin: 0; font-weight: 700; color: #1668b4; }
+
+#lista-chamados { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+#lista-chamados li {
+  border: 1px solid #d7e0e8;
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: #fbfcfd;
+}
+#lista-chamados .meta { color: #5a6b7a; font-size: 0.9rem; margin: 2px 0 8px; }
+#lista-chamados select { padding: 6px 8px; }
+
+.habilidades { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.habilidades li {
+  background: #fff;
+  border: 1px solid #d7e0e8;
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+
+footer { margin-top: 32px; padding: 20px 0 32px; color: #5a6b7a; font-size: 0.9rem; }
+
+@media (min-width: 640px) {
+  form { grid-template-columns: 2fr 2fr 1fr auto; align-items: end; }
+  .filtros { grid-template-columns: 2fr 1fr; }
+  #contador-sla { grid-column: 1 / -1; }
+}

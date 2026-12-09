@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventário de TI — Portfólio de Jean Lucca</title>
+  <meta name="description" content="Inventário de TI: cadastro de equipamentos e acessos, com tipo, usuário e status, busca, filtros e controle de quem está com cada item.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 16px 0; }
+    .kpi { background: #fbfcfd; border: 1px solid #d7e0e8; border-radius: 8px; padding: 12px 14px; }
+    .kpi strong { display: block; font-size: 1.6rem; color: #12263a; line-height: 1.2; }
+    .kpi span { color: #5a6b7a; font-size: 0.9rem; }
+    .tabela { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.95rem; }
+    .tabela th, .tabela td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e8eef3; vertical-align: middle; }
+    .tabela th { color: #5a6b7a; font-size: 0.85rem; }
+    .tabela select { margin: 0; }
+    .aviso { color: #5a6b7a; font-size: 0.9rem; }
+    @media (min-width: 640px) { .kpis { grid-template-columns: repeat(4, 1fr); } }
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <div class="container">
+      <h1>Inventário de TI</h1>
+      <p class="subtitulo">Projeto 3 do portfólio · Jean Lucca Machado da Silva · Sorocaba — SP</p>
+      <nav>
+        <a href="index.html">← Voltar ao portfólio</a>
+        <a href="index.html#projetos">Projetos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>Equipamentos e acessos</h2>
+      <p>
+        Cadastro de equipamentos com tipo, usuário responsável e status,
+        busca e filtros, e controle de quem está com cada item. Os itens
+        ficam salvos no navegador (localStorage) — os 6 abaixo são de
+        exemplo, para demonstrar a lista, os filtros e os contadores.
+      </p>
+
+      <div class="kpis">
+        <div class="kpi"><strong id="kpi-total">—</strong><span>itens cadastrados</span></div>
+        <div class="kpi"><strong id="kpi-em-uso">—</strong><span>em uso</span></div>
+        <div class="kpi"><strong id="kpi-manutencao">—</strong><span>em manutenção</span></div>
+        <div class="kpi"><strong id="kpi-disponiveis">—</strong><span>disponíveis</span></div>
+      </div>
+
+      <article class="card">
+        <h3>Cadastrar equipamento</h3>
+        <form id="form-item">
+          <label>
+            Equipamento / patrimônio
+            <input type="text" id="nome" placeholder="Ex.: Notebook Dell Latitude 3420 — PAT-0142" required>
+          </label>
+          <label>
+            Tipo
+            <select id="tipo">
+              <option>Notebook</option>
+              <option>Desktop</option>
+              <option>Monitor</option>
+              <option>Impressora</option>
+              <option>Celular</option>
+              <option>Outro</option>
+            </select>
+          </label>
+          <label>
+            Usuário responsável
+            <input type="text" id="usuario" placeholder="Ex.: Ana — Financeiro (ou “Estoque”)">
+          </label>
+          <label>
+            Status
+            <select id="status">
+              <option value="Em uso">Em uso</option>
+              <option value="Disponível">Disponível</option>
+              <option value="Em manutenção">Em manutenção</option>
+              <option value="Baixado">Baixado</option>
+            </select>
+          </label>
+          <button type="submit">Cadastrar item</button>
+        </form>
+      </article>
+
+      <article class="card">
+        <h3>Itens cadastrados</h3>
+        <div class="filtros">
+          <input type="search" id="busca" placeholder="Buscar equipamento, usuário ou patrimônio...">
+          <select id="filtro-tipo" aria-label="Filtrar por tipo">
+            <option value="todos">Todos os tipos</option>
+            <option>Notebook</option>
+            <option>Desktop</option>
+            <option>Monitor</option>
+            <option>Impressora</option>
+            <option>Celular</option>
+            <option>Outro</option>
+          </select>
+          <select id="filtro-status" aria-label="Filtrar por status">
+            <option value="todos">Todos os status</option>
+            <option value="Em uso">Em uso</option>
+            <option value="Disponível">Disponível</option>
+            <option value="Em manutenção">Em manutenção</option>
+            <option value="Baixado">Baixado</option>
+          </select>
+          <p id="contador">—</p>
+        </div>
+
+        <table class="tabela">
+          <thead>
+            <tr><th>Equipamento</th><th>Tipo</th><th>Com quem está</th><th>Status</th></tr>
+          </thead>
+          <tbody id="lista-itens"></tbody>
+        </table>
+        <p class="aviso">Para recomeçar do zero, limpe o armazenamento do navegador para esta página — os itens de exemplo voltam.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Jean Lucca Machado da Silva — Portfólio · feito em HTML, CSS e JavaScript · publicação prevista para 10/12/2026.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Inventário de TI — demonstração funcional do projeto 3.
+    // Itens salvos no navegador (localStorage), sem servidor.
+    const CHAVE = "portfolio-inventario-itens";
+
+    const exemplos = [
+      { id: 1, nome: "Notebook Dell Latitude 3420 — PAT-0142", tipo: "Notebook", usuario: "Ana — Financeiro", status: "Em uso" },
+      { id: 2, nome: "Desktop HP ProDesk 400 — PAT-0087", tipo: "Desktop", usuario: "Carlos — RH", status: "Em uso" },
+      { id: 3, nome: "Monitor Samsung 24\" — PAT-0210", tipo: "Monitor", usuario: "Beatriz — Comercial", status: "Em uso" },
+      { id: 4, nome: "Impressora HP LaserJet M404 — PAT-0053", tipo: "Impressora", usuario: "Recepção", status: "Em manutenção" },
+      { id: 5, nome: "Notebook Lenovo ThinkPad T14 — PAT-0168", tipo: "Notebook", usuario: "Estoque", status: "Disponível" },
+      { id: 6, nome: "Celular Samsung Galaxy A55 — PAT-0301", tipo: "Celular", usuario: "Estoque", status: "Disponível" }
+    ];
+
+    function carregar() {
+      try {
+        const salvo = JSON.parse(localStorage.getItem(CHAVE));
+        if (Array.isArray(salvo) && salvo.length) return salvo;
+      } catch (e) { /* ignora e usa os exemplos */ }
+      return exemplos;
+    }
+
+    let itens = carregar();
+    let proximoId = Math.max(0, ...itens.map((i) => i.id)) + 1;
+
+    const form = document.getElementById("form-item");
+    const lista = document.getElementById("lista-itens");
+    const busca = document.getElementById("busca");
+    const filtroTipo = document.getElementById("filtro-tipo");
+    const filtroStatus = document.getElementById("filtro-status");
+    const contador = document.getElementById("contador");
+
+    function salvar() {
+      localStorage.setItem(CHAVE, JSON.stringify(itens));
+    }
+
+    function renderizar() {
+      const termo = busca.value.trim().toLowerCase();
+      const tipo = filtroTipo.value;
+      const status = filtroStatus.value;
+
+      const visiveis = itens.filter((i) =>
+        (tipo === "todos" || i.tipo === tipo) &&
+        (status === "todos" || i.status === status) &&
+        (!termo || (i.nome + " " + i.usuario).toLowerCase().includes(termo))
+      );
+
+      lista.innerHTML = "";
+      if (!visiveis.length) {
+        lista.innerHTML = '<tr><td colspan="4">Nenhum item com esses filtros.</td></tr>';
+      }
+
+      visiveis.forEach((i) => {
+        const tr = document.createElement("tr");
+        const nome = document.createElement("td");
+        nome.textContent = i.nome;
+        const tipoTd = document.createElement("td");
+        tipoTd.textContent = i.tipo;
+        const usuario = document.createElement("td");
+        usuario.textContent = i.usuario || "—";
+        const statusTd = document.createElement("td");
+        const select = document.createElement("select");
+        select.setAttribute("aria-label", "Status de " + i.nome);
+        ["Em uso", "Disponível", "Em manutenção", "Baixado"].forEach((s) => {
+          const op = document.createElement("option");
+          op.value = s;
+          op.textContent = s;
+          if (i.status === s) op.selected = true;
+          select.appendChild(op);
+        });
+        select.addEventListener("change", () => {
+          i.status = select.value;
+          salvar();
+          renderizar();
+        });
+        statusTd.appendChild(select);
+        tr.append(nome, tipoTd, usuario, statusTd);
+        lista.appendChild(tr);
+      });
+
+      document.getElementById("kpi-total").textContent = itens.length;
+      document.getElementById("kpi-em-uso").textContent = itens.filter((i) => i.status === "Em uso").length;
+      document.getElementById("kpi-manutencao").textContent = itens.filter((i) => i.status === "Em manutenção").length;
+      document.getElementById("kpi-disponiveis").textContent = itens.filter((i) => i.status === "Disponível").length;
+      contador.textContent = visiveis.length + (visiveis.length === 1 ? " item" : " itens") + " na lista.";
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const nome = document.getElementById("nome").value.trim();
+      const tipo = document.getElementById("tipo").value;
+      const usuario = document.getElementById("usuario").value.trim() || "Estoque";
+      const status = document.getElementById("status").value;
+      if (!nome) return;
+      itens.unshift({ id: proximoId++, nome, tipo, usuario, status });
+      salvar();
+      form.reset();
+      document.getElementById("status").value = "Em uso";
+      renderizar();
+    });
+
+    busca.addEventListener("input", renderizar);
+    filtroTipo.addEventListener("change", renderizar);
+    filtroStatus.addEventListener("change", renderizar);
+
+    renderizar();
+  </script>
+</body>
+</html>
