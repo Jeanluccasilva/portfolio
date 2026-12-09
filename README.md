@@ -66,5 +66,6 @@ arquivo). Não precisa instalar nada nem rodar servidor.
 ## Contato
 
 - E-mail: [jeanluccamsilva393@gmail.com](mailto:jeanluccamsilva393@gmail.com)
+- LinkedIn: [linkedin.com/in/jean-lucca-machado-da-silva-28a39a177](https://www.linkedin.com/in/jean-lucca-machado-da-silva-28a39a177)
 - GitHub: [github.com/Jeanluccasilva](https://github.com/Jeanluccasilva)
 - Sorocaba — SP
