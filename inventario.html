@@ -37,8 +37,9 @@
       <p>
         Cadastro de equipamentos com tipo, usuário responsável e status,
         busca e filtros, e controle de quem está com cada item. Os itens
-        ficam salvos no navegador (localStorage) — os 6 abaixo são de
-        exemplo, para demonstrar a lista, os filtros e os contadores.
+        ficam salvos no navegador (localStorage) e a lista abaixo é
+        demonstrativa, para mostrar a busca, os filtros e os contadores
+        funcionando.
       </p>
 
       <div class="kpis">
@@ -112,20 +113,19 @@
           </thead>
           <tbody id="lista-itens"></tbody>
         </table>
-        <p class="aviso">Para recomeçar do zero, limpe o armazenamento do navegador para esta página — os itens de exemplo voltam.</p>
+        <p class="aviso">Para ver a lista inicial de novo, basta limpar os dados do navegador para esta página.</p>
       </article>
     </section>
   </main>
 
   <footer>
     <div class="container">
-      <p>Jean Lucca Machado da Silva — Portfólio · feito em HTML, CSS e JavaScript · publicação prevista para 10/12/2026.</p>
+      <p>Jean Lucca Machado da Silva — Portfólio · HTML, CSS e JavaScript</p>
     </div>
   </footer>
 
   <script>
-    // Inventário de TI — demonstração funcional do projeto 3.
-    // Itens salvos no navegador (localStorage), sem servidor.
+    // Inventário de TI — os itens ficam salvos no navegador (localStorage).
     const CHAVE = "portfolio-inventario-itens";
 
     const exemplos = [

@@ -1,5 +1,5 @@
-// Help Desk — demonstração funcional do projeto 1.
-// Chamados salvos no navegador (localStorage), sem servidor.
+// Help Desk — sistema de chamados.
+// Os chamados ficam salvos no navegador (localStorage).
 
 const CHAVE = "portfolio-helpdesk-chamados";
 
